@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SmartMealAI</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+body {background:#f4f6f9; font-family:Poppins, Arial,sans-serif;}
+.sidebar {height:100vh;width:270px;position:fixed;top:0;left:0;background:#4CAF50;padding:40px 25px;color:white;box-shadow:5px 0 20px rgba(0,0,0,0.15);}
+.sidebar h3{text-align:center;margin-bottom:20px;font-weight:bold;}
+.sidebar a{display:block;color:white;padding:12px 20px;text-decoration:none;border-radius:8px;margin-top:5px;font-weight:600;}
+.sidebar a:hover{background:#45a049;}
+.profile-pic{width:120px;height:120px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.8);margin:0 auto 15px auto;}
+.profile-info{background:rgba(255,255,255,0.18);padding:15px;border-radius:12px;margin-top:15px;}
+.profile-info p{margin:5px 0;color:#f2f2f2;}
+.edit-btn {
+    display:block;
+    background:rgba(255,255,255,0.18);   /* light grey */
+    color:#000;           /* dark text for visibility */
+    text-align:center;
+    padding:10px;
+    border-radius:12px;
+    margin-top:15px;
+    text-decoration:none;
+    font-weight:bold;
+    transition:0.3s;
+}
+.edit-btn:hover {
+    background:#c0c0c0;  /* slightly darker grey on hover */
+}
+.content-area{margin-left:300px;padding:50px;}
+.custom-card{border-radius:18px;box-shadow:0 8px 20px rgba(0,0,0,0.12);transition:0.3s ease;background:white;}
+.custom-card:hover{transform:translateY(-5px);box-shadow:0 12px 25px rgba(0,0,0,0.18);}
+.btn-primary{background-color:#4CAF50;border:none;border-radius:10px;padding:10px 18px;font-weight:bold;}
+.btn-primary:hover{background-color:#45a049;}
+</style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h3>SmartMealAI</h3>
+
+    {% if current_user.is_authenticated %}
+    <div class="text-center">
+        <img src="https://cdn-icons-png.flaticon.com/512/3177/3177440.png" class="profile-pic">
+        <h5>{{ current_user.name }}</h5>
+        <p style="font-size:12px;margin-top:4px;">{{ current_user.email }}</p>
+        <div class="profile-info">
+            <p><b>Age:</b> {{ current_user.age if current_user.age else "Not set" }}</p>
+            <p><b>Weight:</b> {{ current_user.weight if current_user.weight else "Not set" }} kg</p>
+            <p><b>Height:</b> {{ current_user.height if current_user.height else "Not set" }} cm</p>
+        </div>
+        <a href="/profile" class="edit-btn">✏ Edit Profile</a>
+        <a href="/logout" class="edit-btn mt-2">🚪 Logout</a>
+    </div>
+    {% else %}
+        <a href="{{ url_for('home') }}">🏠 Home</a>
+        <a href="{{ url_for('login') }}">🔐 Login</a>
+        <a href="{{ url_for('register') }}">📝 Register</a>
+    {% endif %}
+
+</div>
+
+<div class="content-area">
+    {% block content %}{% endblock %}
+</div>
+
+</body>
+</html>

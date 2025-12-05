@@ -1,0 +1,199 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1 class="mb-2 fw-bold" style="font-family: 'Poppins', sans-serif; font-size:38px; color:#2E7D32;">
+    Hello, {{ current_user.name }} 👋
+</h1>
+
+<h2 class="fw-bold" style="font-family: 'Arial Black', sans-serif; font-size:32px;">
+    Hungry? Let's see what's on your plate today!
+</h2>
+
+<p class="fw-semibold" style="font-family: 'Georgia', serif; font-size:20px; color:#4CAF50;">
+    Track your meals, analyze freshness, and get personalized nutrition tips!
+</p>
+
+<p class="fw-bold" style="font-family: 'Courier New', monospace; font-size:18px; color:#333;">
+    Choose an action to get started below.
+</p>
+
+<!-- Upload / Camera Cards -->
+<div class="row mt-4 g-4 justify-content-center">
+
+    <!-- Upload Card -->
+    <div class="col-md-5 col-sm-10">
+        <div class="card custom-card p-4 text-center shadow-sm">
+            <img src="https://cdn-icons-png.flaticon.com/512/1047/1047711.png" width="80" class="mb-3">
+            <h4>Upload Food Image</h4>
+            <p>Upload a food picture from your gallery for analysis.</p>
+            
+            <input type="file" id="uploadInput" accept="image/*" style="display:none;">
+            <a href="#" class="btn btn-primary mt-2 btn-lg" onclick="document.getElementById('uploadInput').click();">
+                🍽️ Upload Image
+            </a>
+        </div>
+    </div>
+
+    <!-- Camera Card -->
+    <div class="col-md-5 col-sm-10">
+        <div class="card custom-card p-4 text-center shadow-sm">
+            <img src="https://cdn-icons-png.flaticon.com/512/2659/2659360.png" width="80" class="mb-3">
+            <h4>Capture Using Camera</h4>
+            <p>Take a picture using your camera to detect food.</p>
+            
+            <a href="#" class="btn btn-primary mt-2 btn-lg" id="openCameraBtn">📸 Open Camera</a>
+        </div>
+    </div>
+
+</div>
+
+<!-- Image Preview Section -->
+<div class="row mt-4 justify-content-center" id="previewSection">
+    <div class="col-md-8 text-center">
+        <h5 class="mb-2">Selected Image:</h5>
+        <img id="previewImage" src="" class="img-fluid rounded shadow mb-3" style="max-height:350px;">
+    </div>
+</div>
+
+<!-- Action Buttons -->
+<div class="row mt-3 justify-content-center" id="actionButtons">
+    <div class="col-md-10 text-center">
+        <a href="#" class="btn btn-success btn-lg mx-2 mb-3" id="detectBtn">🍽️ Identify Your Dish</a>
+        <a href="#" class="btn btn-warning btn-lg mx-2 mb-3" id="freshnessBtn">🟢 Check Freshness</a>
+        <a href="#" class="btn btn-info btn-lg mx-2 mb-3" id="nutrientsBtn">🥗 Explore Nutrients</a>
+        <a href="#" class="btn btn-primary btn-lg mx-2 mb-3" id="recommendBtn">✨ Get Meal Suggestions</a>
+    </div>
+</div>
+
+<script>
+let savedFilename = "";  // store uploaded/captured filename
+
+// -------------------- Upload Image --------------------
+document.getElementById("uploadInput").addEventListener("change", function(){
+    if(this.files && this.files[0]){
+        const reader = new FileReader();
+        reader.onload = function(e){
+            document.getElementById("previewImage").src = e.target.result;
+            document.getElementById("previewSection").style.display = "block";
+            document.getElementById("actionButtons").style.display = "flex";
+        }
+        reader.readAsDataURL(this.files[0]);
+
+        const formData = new FormData();
+        formData.append("food_image", this.files[0]);
+
+        fetch("/process_image", { method: "POST", body: formData })
+        .then(res => res.json())
+        .then(data => {
+            savedFilename = data.filename;
+            console.log("Uploaded file:", savedFilename);
+        });
+    }
+});
+
+// -------------------- Camera Functionality --------------------
+document.getElementById("openCameraBtn").addEventListener("click", async () => {
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia){
+        const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+        const videoElem = document.createElement("video");
+        videoElem.autoplay = true;
+        videoElem.srcObject = stream;
+        videoElem.style.maxWidth = "100%";
+        videoElem.style.borderRadius = "10px";
+
+        const modalDiv = document.createElement("div");
+        modalDiv.style.position = "fixed";
+        modalDiv.style.top = 0;
+        modalDiv.style.left = 0;
+        modalDiv.style.width = "100%";
+        modalDiv.style.height = "100%";
+        modalDiv.style.background = "rgba(0,0,0,0.8)";
+        modalDiv.style.display = "flex";
+        modalDiv.style.flexDirection = "column";
+        modalDiv.style.alignItems = "center";
+        modalDiv.style.justifyContent = "center";
+        modalDiv.style.zIndex = 1000;
+        modalDiv.appendChild(videoElem);
+
+        const btnContainer = document.createElement("div");
+        btnContainer.style.marginTop = "10px";
+
+        const captureBtn = document.createElement("button");
+        captureBtn.innerText = "📸 Capture";
+        captureBtn.className = "btn btn-success mx-2";
+        btnContainer.appendChild(captureBtn);
+
+        const cancelBtn = document.createElement("button");
+        cancelBtn.innerText = "❌ Cancel";
+        cancelBtn.className = "btn btn-danger mx-2";
+        btnContainer.appendChild(cancelBtn);
+
+        modalDiv.appendChild(btnContainer);
+        document.body.appendChild(modalDiv);
+
+        cancelBtn.onclick = () => {
+            stream.getTracks().forEach(track => track.stop());
+            document.body.removeChild(modalDiv);
+        };
+
+        captureBtn.onclick = () => {
+            const canvas = document.createElement("canvas");
+            canvas.width = videoElem.videoWidth;
+            canvas.height = videoElem.videoHeight;
+            canvas.getContext("2d").drawImage(videoElem, 0, 0);
+
+            const dataURL = canvas.toDataURL("image/png");
+            document.getElementById("previewImage").src = dataURL;
+            document.getElementById("previewSection").style.display = "block";
+            document.getElementById("actionButtons").style.display = "flex";
+
+            fetch("/process_image_camera", {
+                method:"POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({image:dataURL})
+            })
+            .then(res => res.json())
+            .then(data => {
+                savedFilename = data.filename;
+                console.log("Camera saved file:", savedFilename);
+                document.getElementById("previewImage").src = "/static/uploads/" + savedFilename;
+            });
+
+            stream.getTracks().forEach(track => track.stop());
+            document.body.removeChild(modalDiv);
+        };
+    } else {
+        alert("Camera not supported on this device.");
+    }
+});
+
+// -------------------- Helper Function to Submit Form --------------------
+function submitImageForm(action){
+    if(savedFilename === ""){
+        alert("Please upload or capture an image first!");
+        return;
+    }
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = action;
+
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = "filename";
+    input.value = savedFilename;
+    form.appendChild(input);
+
+    document.body.appendChild(form);
+    form.submit();
+}
+
+// -------------------- Button Events --------------------
+document.getElementById("detectBtn").addEventListener("click", () => submitImageForm("/detect_food"));
+document.getElementById("freshnessBtn").addEventListener("click", () => submitImageForm("/freshness"));
+document.getElementById("nutrientsBtn").addEventListener("click", () => submitImageForm("/nutrients"));
+document.getElementById("recommendBtn").addEventListener("click", () => submitImageForm("/recommendations"));
+
+</script>
+
+{% endblock %}

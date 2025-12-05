@@ -1,0 +1,290 @@
+{
+  "Appam": {
+    "serving_size_g": 90,
+    "calories": 120,
+    "protein": 2,
+    "carbohydrates": 25,
+    "fat": 1,
+    "fiber": 1,
+    "notes": "Light fermented dish made from rice and coconut."
+  },
+  "Beetroot poriyal": {
+    "serving_size_g": 120,
+    "calories": 110,
+    "protein": 2,
+    "carbohydrates": 14,
+    "fat": 5,
+    "fiber": 4,
+    "notes": "Rich in antioxidants and supports blood health."
+  },
+  "Boiled Egg": {
+    "serving_size_g": 50,
+    "calories": 77,
+    "protein": 6,
+    "carbohydrates": 0.6,
+    "fat": 5,
+    "fiber": 0,
+    "notes": "High-quality protein and healthy fats."
+  },
+  "Carrot poriyal": {
+    "serving_size_g": 120,
+    "calories": 100,
+    "protein": 2,
+    "carbohydrates": 12,
+    "fat": 5,
+    "fiber": 3,
+    "notes": "Rich in vitamin A and antioxidants."
+  },
+  "Chicken 65": {
+    "serving_size_g": 150,
+    "calories": 280,
+    "protein": 20,
+    "carbohydrates": 10,
+    "fat": 18,
+    "fiber": 0,
+    "notes": "Deep-fried spicy chicken; high in fats."
+  },
+  "Chicken briyani": {
+    "serving_size_g": 300,
+    "calories": 420,
+    "protein": 22,
+    "carbohydrates": 55,
+    "fat": 14,
+    "fiber": 2,
+    "notes": "High-protein, flavorful rice meal."
+  },
+  "Dosa": {
+    "serving_size_g": 120,
+    "calories": 168,
+    "protein": 3,
+    "carbohydrates": 25,
+    "fat": 4,
+    "fiber": 1,
+    "notes": "Fermented crispy crepe popular for breakfast."
+  },
+  "Idly": {
+    "serving_size_g": 50,
+    "calories": 58,
+    "protein": 2,
+    "carbohydrates": 12,
+    "fat": 0.4,
+    "fiber": 0.5,
+    "notes": "Light, steamed, easy-to-digest fermented food."
+  },
+  "Kaara chutney": {
+    "serving_size_g": 40,
+    "calories": 60,
+    "protein": 1,
+    "carbohydrates": 5,
+    "fat": 3,
+    "fiber": 1,
+    "notes": "Spicy chutney made from tomato and spices."
+  },
+  "Kali": {
+    "serving_size_g": 150,
+    "calories": 210,
+    "protein": 4,
+    "carbohydrates": 40,
+    "fat": 3,
+    "fiber": 3,
+    "notes": "Healthy millet-based breakfast."
+  },
+  "Koozh": {
+    "serving_size_g": 200,
+    "calories": 150,
+    "protein": 3,
+    "carbohydrates": 30,
+    "fat": 1,
+    "fiber": 2,
+    "notes": "Fermented millet porridge good for gut health."
+  },
+  "Lemon Rice": {
+    "serving_size_g": 200,
+    "calories": 300,
+    "protein": 5,
+    "carbohydrates": 50,
+    "fat": 8,
+    "fiber": 2,
+    "notes": "Flavored rice rich in carbs and healthy fats."
+  },
+  "Mushroom briyani": {
+    "serving_size_g": 300,
+    "calories": 350,
+    "protein": 12,
+    "carbohydrates": 55,
+    "fat": 8,
+    "fiber": 2,
+    "notes": "Low-fat high-fiber biriyani variation."
+  },
+  "Mutton Briyani": {
+    "serving_size_g": 300,
+    "calories": 480,
+    "protein": 24,
+    "carbohydrates": 50,
+    "fat": 18,
+    "fiber": 2,
+    "notes": "Rich and protein-heavy dish."
+  },
+  "Nandu masala": {
+    "serving_size_g": 180,
+    "calories": 250,
+    "protein": 22,
+    "carbohydrates": 8,
+    "fat": 12,
+    "fiber": 1,
+    "notes": "Crab masala rich in protein and minerals."
+  },
+  "Nei satham": {
+    "serving_size_g": 200,
+    "calories": 350,
+    "protein": 4,
+    "carbohydrates": 45,
+    "fat": 16,
+    "fiber": 1,
+    "notes": "Ghee rice rich in healthy fats."
+  },
+  "Paal kolukattai": {
+    "serving_size_g": 150,
+    "calories": 280,
+    "protein": 4,
+    "carbohydrates": 50,
+    "fat": 6,
+    "fiber": 1,
+    "notes": "Sweet dish from rice flour and jaggery."
+  },
+  "Paneer briyani": {
+    "serving_size_g": 300,
+    "calories": 400,
+    "protein": 16,
+    "carbohydrates": 55,
+    "fat": 12,
+    "fiber": 2,
+    "notes": "Balanced protein and carbs; vegetarian biriyani."
+  },
+  "Panner masala": {
+    "serving_size_g": 180,
+    "calories": 260,
+    "protein": 10,
+    "carbohydrates": 12,
+    "fat": 18,
+    "fiber": 2,
+    "notes": "Rich gravy with paneer."
+  },
+  "Parupu vada": {
+    "serving_size_g": 45,
+    "calories": 100,
+    "protein": 3,
+    "carbohydrates": 5,
+    "fat": 7,
+    "fiber": 2,
+    "notes": "Fried dal snack; crunchy and filling."
+  },
+  "Pidi kolukattai": {
+    "serving_size_g": 60,
+    "calories": 90,
+    "protein": 2,
+    "carbohydrates": 18,
+    "fat": 1,
+    "fiber": 1,
+    "notes": "Steam-cooked healthy snack."
+  },
+  "Poorna kolukattai": {
+    "serving_size_g": 70,
+    "calories": 140,
+    "protein": 2,
+    "carbohydrates": 28,
+    "fat": 2,
+    "fiber": 2,
+    "notes": "Sweet stuffed dumpling."
+  },
+  "Prawn thokku": {
+    "serving_size_g": 150,
+    "calories": 220,
+    "protein": 24,
+    "carbohydrates": 6,
+    "fat": 10,
+    "fiber": 1,
+    "notes": "High-protein seafood dish."
+  },
+  "Puthina Chutney": {
+    "serving_size_g": 35,
+    "calories": 40,
+    "protein": 1,
+    "carbohydrates": 3,
+    "fat": 2,
+    "fiber": 1,
+    "notes": "Cooling chutney rich in antioxidants."
+  },
+  "Sambar": {
+    "serving_size_g": 150,
+    "calories": 120,
+    "protein": 4,
+    "carbohydrates": 18,
+    "fat": 3,
+    "fiber": 3,
+    "notes": "Lentil-based gravy rich in protein and fiber."
+  },
+  "Sambar satham": {
+    "serving_size_g": 250,
+    "calories": 360,
+    "protein": 8,
+    "carbohydrates": 60,
+    "fat": 8,
+    "fiber": 4,
+    "notes": "Rice mixed with sambar; high in carbs."
+  },
+  "Satham": {
+    "serving_size_g": 150,
+    "calories": 200,
+    "protein": 4,
+    "carbohydrates": 44,
+    "fat": 0.5,
+    "fiber": 1,
+    "notes": "Plain cooked rice."
+  },
+  "Thengai chutney": {
+    "serving_size_g": 40,
+    "calories": 100,
+    "protein": 1,
+    "carbohydrates": 3,
+    "fat": 9,
+    "fiber": 3,
+    "notes": "Coconut-based chutney rich in healthy fats."
+  },
+  "Uzhuntha vadai": {
+    "serving_size_g": 50,
+    "calories": 140,
+    "protein": 4,
+    "carbohydrates": 12,
+    "fat": 8,
+    "fiber": 2,
+    "notes": "Deep-fried urad dal fritter."
+  },
+  "Veg briyani": {
+    "serving_size_g": 300,
+    "calories": 330,
+    "protein": 8,
+    "carbohydrates": 55,
+    "fat": 8,
+    "fiber": 3,
+    "notes": "Vegetarian biriyani rich in fiber."
+  },
+  "Ven Pongal": {
+    "serving_size_g": 200,
+    "calories": 310,
+    "protein": 7,
+    "carbohydrates": 40,
+    "fat": 12,
+    "fiber": 2,
+    "notes": "Rice-lentil dish rich in carbs and fats."
+  },
+  "Unknown": {
+    "serving_size_g": 0,
+    "calories": "N/A",
+    "protein": "N/A",
+    "carbohydrates": "N/A",
+    "fat": "N/A",
+    "fiber": "N/A",
+    "notes": "Food item is not found in our database."
+}
+}

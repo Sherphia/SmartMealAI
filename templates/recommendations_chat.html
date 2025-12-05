@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 class="mb-3">Personalized Recommendations Chat</h2>
+
+<!-- Display uploaded food image -->
+<div class="text-center mb-3">
+    <img src="{{ url_for('static', filename='uploads/' + filename) }}" class="img-fluid rounded shadow" style="max-height:250px;">
+    <p class="mt-2"><strong>Detected Food:</strong> {{ detected_food }}</p>
+</div>
+
+<!-- Chat box -->
+<div id="chat-box"></div>
+
+<form id="message-form">
+    <input type="text" id="message-input" placeholder="Type your message here..." autocomplete="off">
+    <button type="submit" id="send-btn">Send</button>
+</form>
+
+<style>
+    #chat-box {
+        width: 100%;
+        max-width: 600px;
+        height: 400px;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        background-color: #fff;
+        padding: 10px;
+        overflow-y: auto;
+        margin: 0 auto 10px;
+    }
+
+    .message {
+        margin: 8px 0;
+        padding: 8px 12px;
+        border-radius: 16px;
+        max-width: 80%;
+        clear: both;
+    }
+
+    .user-msg {
+        background-color: #007bff;
+        color: white;
+        float: right;
+    }
+
+    .bot-msg {
+        background-color: #e2e2e2;
+        color: black;
+        float: left;
+    }
+
+    #message-form {
+        display: flex;
+        width: 100%;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+
+    #message-input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 20px;
+        border: 1px solid #ccc;
+        margin-right: 8px;
+        outline: none;
+    }
+
+    #send-btn {
+        padding: 10px 20px;
+        border-radius: 20px;
+        border: none;
+        background-color: #28a745;
+        color: white;
+        cursor: pointer;
+    }
+
+    #send-btn:hover {
+        background-color: #218838;
+    }
+</style>
+
+<script>
+    const chatBox = document.getElementById('chat-box');
+    const messageForm = document.getElementById('message-form');
+    const messageInput = document.getElementById('message-input');
+
+    // Function to add message to chat
+    function addMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.classList.add('message', sender === 'user' ? 'user-msg' : 'bot-msg');
+        msgDiv.textContent = text;
+        chatBox.appendChild(msgDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    // Handle user input
+    messageForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const userMessage = messageInput.value.trim();
+        if (!userMessage) return;
+
+        addMessage(userMessage, 'user');
+        messageInput.value = '';
+
+        try {
+            const response = await fetch('/recommendations/chatbot_response', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ message: userMessage })
+            });
+
+            const data = await response.json();
+            addMessage(data.reply || "Sorry, I didn't understand that.", 'bot');
+        } catch (error) {
+            console.error(error);
+            addMessage("Error connecting to server.", 'bot');
+        }
+    });
+
+    // Show initial suggestion from LLaMA if available
+</script>
+{% if meal_suggestions %}
+<script>
+    const initialSuggestion = "{{ meal_suggestions|escapejs }}";
+    addMessage(initialSuggestion, 'bot');
+</script>
+{% endif %}
+
+{% endblock %}
